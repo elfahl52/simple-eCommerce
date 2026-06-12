@@ -1,111 +1,123 @@
-﻿# First React Project
+# ShopReact
 
-A React shopping demo built with Vite, Bootstrap, React Router, and fake store data.
+A fully client-side e-commerce demo built with React 19 and Vite. Browse products from the Fake Store API, manage a cart and wishlist, and enjoy a smooth shopping experience — all without a backend.
 
-This project is a client-side e-commerce experience that lets users browse products, filter by category, view product details, manage a shopping cart, and keep a wishlist.
+---
 
 ## Features
 
-- Browse products fetched from the Fake Store API
-- Filter products by category
-- View detailed product pages with ratings, description, and quantity controls
-- Add products to a persistent shopping cart saved in localStorage
-- Manage a wishlist with add/remove support
-- Toast notifications for add/remove actions and error handling
-- Responsive layout using Bootstrap
-- Client-side routing with React Router DOM
+- **Product browsing** — fetch and display products from the Fake Store API
+- **Category filtering** — narrow results by product category
+- **Product detail pages** — view descriptions, ratings, and control quantity before adding to cart
+- **Shopping cart** — add, remove, and adjust items; state persists across sessions via localStorage
+- **Wishlist** — save and manage favourite products with add/remove support
+- **Toast notifications** — instant feedback for cart/wishlist actions and API errors
+- **Responsive UI** — mobile-friendly layout powered by Bootstrap 5
+- **Client-side routing** — fast, seamless navigation with React Router DOM
 
-## Technologies used
+---
 
-- React 19
-- Vite
-- React Router DOM
-- Bootstrap 5
-- react-toastify
-- react-icons
-- ESLint
+## Tech Stack
 
-## Installation
+| Layer | Library / Tool |
+|---|---|
+| UI framework | ![React](https://img.shields.io/badge/React_19-20232A?style=for-the-badge&logo=react&logoColor=61DAFB) |
+| Build tool | ![Vite](https://img.shields.io/badge/Vite-646CFF?style=for-the-badge&logo=vite&logoColor=white) |
+| Routing | ![React Router](https://img.shields.io/badge/React_Router-CA4245?style=for-the-badge&logo=react-router&logoColor=white) |
+| Styling | ![Bootstrap](https://img.shields.io/badge/Bootstrap_5-7952B3?style=for-the-badge&logo=bootstrap&logoColor=white) |
+| Notifications | ![react-toastify](https://img.shields.io/badge/react--toastify-FFBE76?style=for-the-badge&logo=react&logoColor=black) |
+| Icons | ![react-icons](https://img.shields.io/badge/react--icons-E91E63?style=for-the-badge&logo=react&logoColor=white) |
+| Linting | ![ESLint](https://img.shields.io/badge/ESLint-4B32C3?style=for-the-badge&logo=eslint&logoColor=white) |
 
-1. Clone or download the repository.
-2. Install dependencies:
+---
+
+## Getting Started
+
+### Prerequisites
+
+![Node.js](https://img.shields.io/badge/Node.js_18+-339933?style=flat-square&logo=node.js&logoColor=white)
+![npm](https://img.shields.io/badge/npm_9+-CB3837?style=flat-square&logo=npm&logoColor=white)
+
+### Installation
 
 ```bash
+git clone <repo-url>
+cd first-react-progect
 npm install
 ```
 
-## Usage
-
-Start the development server:
+### Development
 
 ```bash
 npm run dev
 ```
 
-Open the app in your browser at the URL shown in the terminal.
+Open [http://localhost:5173](http://localhost:5173) in your browser. The terminal will show the exact port if it differs.
 
-## Live demo
-
-Once the dev server is running, open the local preview URL in your browser, typically:
-
-```text
- https://simple-e-commerce-e4m5.vercel.app/```
-
-If the terminal shows a different port, use that port instead.
-
-Build the project for production:
+### Production build
 
 ```bash
-npm run build
+npm run build      # compile and bundle
+npm run preview    # preview the production build locally
 ```
 
-Preview the production build:
+---
 
-```bash
-npm run preview
-```
-
-## Folder structure
+## Project Structure
 
 ```text
 first-react-progect/
 ├── index.html
 ├── package.json
-├── README.md
 ├── vite.config.js
 ├── src/
-│   ├── App.jsx
-│   ├── main.jsx
+│   ├── main.jsx               # app entry point
+│   ├── App.jsx                # routes and layout
 │   ├── index.css
-│   ├── Nav.jsx
-│   ├── ProductsPage.jsx
-│   ├── ProductDetailsPage.jsx
-│   ├── CartPage.jsx
-│   ├── WishlistPage.jsx
-│   ├── ProductCard.jsx
-│   ├── CartContext.jsx
-│   ├── WishlistContext.jsx
-│   ├── ToastContext.jsx
-│   ├── Spinner.jsx
+│   ├── Nav.jsx                # top navigation bar
 │   ├── About.jsx
+│   ├── Spinner.jsx            # loading indicator
+│   ├── ProductsPage.jsx       # /products — browse & filter
+│   ├── ProductDetailsPage.jsx # /product/:id — detail view
+│   ├── CartPage.jsx           # /cart
+│   ├── WishlistPage.jsx       # /wishlist
+│   ├── ProductCard.jsx        # reusable product card
+│   ├── CartContext.jsx        # cart state & localStorage sync
+│   ├── WishlistContext.jsx    # wishlist state & localStorage sync
+│   ├── ToastContext.jsx       # global toast helpers
 │   ├── assets/
 │   └── services/
-│       └── api.js
+│       └── api.js             # Fake Store API helpers
 └── public/
 ```
 
+---
+
+## Routes
+
+| Path | Page |
+|---|---|
+| `/products` | Product listing with category filter |
+| `/product/:id` | Product detail with quantity selector |
+| `/cart` | Shopping cart |
+| `/wishlist` | Saved wishlist items |
+
+---
+
 ## Notes
 
-- Cart and wishlist state are persisted to localStorage.
-- Product data is loaded from the Fake Store API.
-- The app uses `/products`, `/product/:id`, `/cart`, and `/wishlist` routes.
+- Cart and wishlist are saved to `localStorage` and restored on page load.
+- All product data is fetched live from the [Fake Store API](https://fakestoreapi.com/).
+- No backend or authentication is required to run the app.
 
-## Future improvements
+---
 
-- Add authentication and user profiles
-- Implement checkout flow with payment integration
-- Add search functionality across products
-- Improve offline support and loading/error states
-- Refactor API helpers for consistent data fetching
-- Add unit and integration tests
-- Add an About page and navigation for additional app sections
+## Roadmap
+
+- [ ] Search bar with live filtering
+- [ ] User authentication and profiles
+- [ ] Checkout flow with payment integration
+- [ ] Improved error boundaries and offline support
+- [ ] Refactor API helpers with consistent error handling
+- [ ] Unit and integration tests (Vitest + React Testing Library)
+- [ ] About page and expanded navigation
