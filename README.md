@@ -49,8 +49,7 @@ Open the app in your browser at the URL shown in the terminal.
 Once the dev server is running, open the local preview URL in your browser, typically:
 
 ```text
-http://localhost:5173
-```
+ https://simple-e-commerce-e4m5.vercel.app/```
 
 If the terminal shows a different port, use that port instead.
 
